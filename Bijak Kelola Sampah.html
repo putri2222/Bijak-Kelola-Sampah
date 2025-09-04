@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bijak Kelola Sampah</title>
+  <meta name="description" content="Website edukasi pengolahan sampah rumah tangga: 3R, kompos, bank sampah, kuis, dan kalkulator sederhana." />
+  <style>
+    /* ====== RESET RINGAN ====== */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    :root{
+      --bg:#f7f7f8;
+      --card:#ffffff;
+      --ink:#1f2937;
+      --muted:#6b7280;
+      --brand:#16a34a; /* hijau */
+      --brand-2:#047857; /* hijau tua */
+      --line:#e5e7eb;
+      --radius:16px;
+      --shadow:0 6px 20px rgba(0,0,0,.06);
+      --max:1100px;
+    }
+
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif; color:var(--ink); background:var(--bg); line-height:1.6}
+    .container{width:100%;max-width:var(--max);margin-inline:auto;padding:0 1rem}
+
+    /* ====== NAVBAR ====== */
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;gap:.75rem;justify-content:space-between;padding:.75rem 0}
+    .brand{display:flex;align-items:center;gap:.5rem;font-weight:800}
+    .brand .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:900}
+    nav ul{display:flex;gap:.75rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+    nav a{padding:.5rem .8rem;border-radius:12px;color:var(--muted)}
+    nav a:hover,nav a:focus{background:#e8f5ee;color:var(--brand)}
+
+    /* ====== HERO ====== */
+    .hero{padding:4rem 0 2.5rem;background:linear-gradient(180deg,#ffffff 0%, #f7faf7 100%);border-bottom:1px solid var(--line)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+    .tag{display:inline-block;padding:.25rem .6rem;border-radius:999px;background:#e8f5ee;color:var(--brand);font-weight:600;font-size:.85rem}
+    h1{font-size:clamp(1.8rem,3.2vw+1rem,3rem);line-height:1.15;margin:.6rem 0 1rem}
+    .lead{color:var(--muted);max-width:55ch}
+    .cta{display:flex;gap:.75rem;margin-top:1.25rem}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1rem;border-radius:12px;font-weight:700;border:1px solid transparent;box-shadow:var(--shadow)}
+    .btn.primary{background:var(--brand);color:#fff}
+    .btn.primary:hover{background:var(--brand-2)}
+    .btn.ghost{background:#fff;color:var(--brand);border-color:#d1fae5}
+
+    .hero-art{aspect-ratio:4/3;border-radius:var(--radius);background:repeating-linear-gradient(135deg,#ecfdf5 0 12px,#ffffff 12px 24px);display:grid;place-items:center;border:1px solid var(--line)}
+
+    /* ====== SECTIONS GENERIK ====== */
+    section{padding:3rem 0}
+    section h2{font-size:1.8rem;margin:0 0 .75rem}
+    section p.section-intro{color:var(--muted);max-width:65ch}
+
+    /* Cards & grids */
+    .grid{display:grid;gap:1rem}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow)}
+    .card h3{margin:.25rem 0 .35rem;font-size:1.1rem}
+    .muted{color:var(--muted)}
+
+    /* List artikel */
+    .list{display:grid;gap:.75rem}
+    .list a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;display:block}
+    .list a:hover{border-color:#c7eed8}
+
+    /* Interaktif placeholders */
+    .quiz-choices{display:flex;gap:.5rem;flex-wrap:wrap}
+    .choice{padding:.6rem .9rem;border:1px dashed #cbd5e1;border-radius:999px;background:#fff}
+    .tool{background:#f9fafb;border:1px dashed #cbd5e1;border-radius:12px;padding:1rem}
+
+    /* Galeri */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+    .ph{aspect-ratio:4/3;border-radius:12px;background:#eef2f7;border:1px solid var(--line)}
+
+    /* Kontak */
+    form{display:grid;gap:.75rem}
+    input,textarea{padding:.8rem 1rem;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit}
+    textarea{min-height:140px}
+
+    /* Footer */
+    footer{padding:2rem 0;border-top:1px solid var(--line);color:var(--muted)}
+
+    /* Responsif */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr 1fr}
+      .gallery{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width: 640px){
+      nav ul{overflow:auto}
+      .grid-3,.grid-2{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <!-- ====== HEADER / NAV ====== -->
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="Beranda Bijak Kelola Sampah">
+        <span class="logo">BK</span>
+        <span>Bijak Kelola Sampah</span>
+      </a>
+      <nav aria-label="Menu utama">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">Tentang</a></li>
+          <li><a href="#jenis">Jenis Sampah</a></li>
+          <li><a href="#tips">Tips & Edukasi</a></li>
+          <li><a href="#bank">Bank Sampah</a></li>
+          <li><a href="#interaktif">Interaktif</a></li>
+          <li><a href="#galeri">Galeri</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====== HOME / HERO ====== -->
+  <main id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="tag">Edukasi Pengolahan Sampah Rumah Tangga</span>
+        <h1>Bijak Kelola Sampah, Selamatkan Bumi</h1>
+        <p class="lead">Pelajari cara mudah memilah sampah, membuat kompos , dan mengurangi plastik. Konten singkat, visual, dan bisa langsung dipraktikkan di rumah.</p>
+        <div class="cta">
+          <a class="btn primary" href="#tips">Mulai dari 3R</a>
+          <a class="btn ghost" href="#jenis">Lihat Jenis Sampah</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="image/sirkular.png" alt="daur ulang">
+      </div>
+    </div>
+  </main>
+
+  <!-- ====== TENTANG ====== -->
+  <section id="about">
+    <div class="container">
+      <h2>Tentang Website</h2>
+      <p class="section-intro">Tujuan situs ini adalah memberikan panduan praktis pengelolaan sampah rumah tangga yakni pemilahan organik/anorganik/B3, pembuatan kompos, dan informasi mengenai bank sampah.</p>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>Masalah</h3>
+          <p class="muted">Volume sampah terus meningkat, banyak yang berakhir di TPA dan bahkan dapat mencemari lingkungan jika dibuang sembarangan.</p>
+        </article>
+        <article class="card">
+          <h3>Solusi</h3>
+          <p class="muted">Mulai dari rumah: kurangi, gunakan kembali, dan daur ulang untuk sampah anorganik (3R) serta lakukan pengomposan untuk sampah organik.</p>
+        </article>
+        <article class="card">
+          <h3>Dampak Positif</h3>
+          <p class="muted">Mengurangi emisi, menjaga kesehatan, dan bisa menambah nilai ekonomi melalui bank sampah.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== JENIS & PEMILAHAN ====== -->
+  <section id="jenis" style="background:#fbfbfc;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <h2>Jenis & Pemilahan Sampah</h2>
+      <p class="section-intro">Kenali kategori utama dan contohnya. Gunakan wadah berbeda agar mudah dikelola.</p>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Organik</h3>
+          <p class="muted">Sisa makanan, daun, kulit buah. <em>Dapat diolah menjadi kompos atau eco‑enzyme, selain itu dapat menjadi sumber penghasilan apabila dilakukan penjualan.</em></p>
+        </div>
+        <div class="card">
+          <h3>Anorganik</h3>
+          <p class="muted"> Botol plastik, kertas, kaca, logam. <em>Pilah untuk didaur ulang atau disetor ke bank sampah.</em></p>
+        </div>
+        <div class="card">
+          <h3>B3</h3>
+          <p class="muted">Baterai, lampu neon, obat kedaluwarsa. <em> Sampah jenis B3 ini membutuhkan penanganan khusus diangkut oleh transporter yang memiliki izin khusus contohnya seperti mitra hijau di Makassar.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== BANK SAMPAH ====== -->
+  <section id="bank" style="background:#fbfbfc;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <h2>Bank Sampah & Program Lingkungan</h2>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>Apa itu Bank Sampah?</h3>
+          <p class="muted">Sistem pengumpulan dan pemilahan sampah anorganik bernilai jual yang dikelola komunitas. Setor sampah = nabung.</p>
+          <h3>Cara Bergabung</h3>
+          <ol>
+            <li>Cari bank sampah terdekat di wilayah Anda, salah satu contohnya yakni bank sampah Untia yang berada di Kecamatan Biringkanaya, Makassar.</li>
+            <li>Pilah sampah sesuai jenis dan bersihkan.</li>
+            <li>Setor sesuai jadwal dan dapat ditukar menjadi tabungan/poin atau kebutuhan sehari-hari.</li>
+          </ol>
+        </article>
+        <aside class="card">
+          <h3>Kisah Sukses</h3>
+          <p class="muted">Bank Sampah Pusat Kota Makassar yang dikelola oleh Dinas Lingkungan Hidup juga berperan sebagai fasilitator dan pendamping bank sampah unit di berbagai kecamatan. Saat ini terdapat sekitar 800 bank sampah unit yang tersebar, dengan sekitar 200 di antaranya aktif mengelola sampah melalui konsep 3R (reduce, reuse, recycle), yang secara signifikan membantu mengurangi volume sampah yang masuk ke TPA.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== INTERAKTIF ====== -->
+  <section id="interaktif">
+    <div class="container">
+      <h2>Interaktif</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Kuis Interaktif</h3>
+          <div id="quiz"></div>
+          <button class="btn primary" onclick="submitQuiz()">Kirim Jawaban</button>
+          <button class="btn ghost" onclick="resetQuiz()">Ulangi</button>
+          <p id="quiz-result" class="result"></p>
+        </div>
+        <div class="card tool">
+          <h3>Kalkulator Sampah Rumah Tangga</h3>
+          <label>Perkiraan sampah per hari (kg)
+            <input id="sampahPerHari" type="number" min="0" step="0.1" placeholder="contoh: 1.2" />
+          </label>
+          <label>Jumlah hari
+            <input id="jumlahHari" type="number" min="1" step="1" placeholder="contoh: 30" />
+          </label>
+          <button id="hitungBtn" class="btn primary" type="button">Hitung</button>
+          <p id="hasilKalkulator" class="muted"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== GALERI ====== -->
+  <section id="galeri" style="background:#fbfbfc;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <h2>Galeri</h2>
+      <div class="gallery">
+        <img src="image/banyak-botol-plastik-di-rumah-manfaatkan-30-ide-kreatif-daur-ulang-botol-plastik-8.jpg" alt="Pemanfaatan botol plastik untuk tanaman">
+        <img src="image/Cara pembuatan pupuk kompos.jpg" alt="pembuatan kompos">
+        <img src="image/image (1).png" alt="pengurangan plastik sekali pakai">
+        <img src="image/edukasi-penanganan-sampah-rumah-tangga.jpg" alt="sampah rumah tangga terpilah">
+        <img src="image/youth-cleaning-forest-from-trash_23-2147826367.webp" alt="komunitas lingkungan">
+        <img src="image/OIP.jpeg" alt="lingkungan hijau">
+        <img src="image/pngtree-world-environment-day-green-earth-minimalist-environment-day-poster-background-image_789373.jpg" alt="bumi hijau sehat">
+        <img src="image/20240802154010-2024-08-02blog153937.png" alt="eco friendly">
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== KONTAK ====== -->
+   <section id="kontak">
+  <div class="container">
+    <h2>Kontak</h2>
+    <p class="section-intro">Hubungi kami melalui email atau media sosial berikut:</p>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Email</h3>
+      <ul>
+        <li><a href="mailto:Adrmaputry@gmail.com">Adrmaputry@gmail.com</a></li>
+        <li><a href="mailto:angelmagdalenatangke27@gmail.com">angelmagdalenatangke27@gmail.com</a></li>
+        <li><a href="mailto:fildzahumaria@gmail.com">fildzahumaria@gmail.com</a></li>
+        <li><a href="mailto:Martinatasik04@gmil.com">Martinatasik04@gmil.com</a></li>
+      </ul>
+
+      <h3>Instagram</h3>
+      <ul>
+        <li><a href="https://instagram.com/adrmptrr" target="_blank">@adrmptrr</a></li>
+        <li><a href="https://instagram.com/angelmacdln_" target="_blank">@angelmacdln_</a></li>
+        <li><a href="https://instagram.com/fildzahsalwaumaria" target="_blank">@fildzahsalwaumaria</a></li>
+        <li><a href="https://instagram.com/martinalaenlangi" target="_blank">@martinalaenlangi</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+      
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div class="container">
+      <p>© 2025 Bijak Kelola Sampah • Tugas Mata Kuliah Pengantar Teknologi Informasi (Kelompok 5) • Aksesibilitas & responsif dasar.</p>
+    </div>
+  </footer>
+
+  <!-- Smooth scroll kecil (opsional, tanpa lib) -->
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const id=a.getAttribute('href').slice(1);
+        const el=document.getElementById(id);
+        if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});}
+      })
+    })
+  </script>
+     
+<!-- Tambahkan di sebelum </body> -->
+<script>
+  // ===== KUIS =====
+  const questions = [
+    { q: "Kulit pisang termasuk jenis sampah apa?", options: ["Organik", "Anorganik", "B3"], answer: 0 },
+    { q: "Botol plastik bekas minuman termasuk?", options: ["Organik", "Anorganik", "B3"], answer: 1 },
+    { q: "Baterai bekas termasuk?", options: ["Organik", "Anorganik", "B3"], answer: 2 },
+    { q: "Daun kering sebaiknya dijadikan?", options: ["Kompos", "Dibakar", "Dibuang ke TPA"], answer: 0 },
+    { q: "Kaleng minuman bekas bisa?", options: ["Dibuang saja", "Daur ulang", "Dibakar"], answer: 1 }
+  ];
+
+  const quizContainer = document.getElementById("quiz");
+  const resultContainer = document.getElementById("quiz-result");
+
+  function loadQuiz() {
+    quizContainer.innerHTML = "";
+    questions.forEach((q, i) => {
+      let html = `<div class="card">
+          <p><strong>${i+1}. ${q.q}</strong></p>`;
+      q.options.forEach((opt, j) => {
+        html += `<label>
+          <input type="radio" name="q${i}" value="${j}"> ${opt}
+        </label><br>`;
+      });
+      html += `</div>`;
+      quizContainer.innerHTML += html;
+    });
+    resultContainer.textContent = "";
+  }
+
+  function submitQuiz() {
+    let score = 0;
+    questions.forEach((q, i) => {
+      const selected = document.querySelector(`input[name="q${i}"]:checked`);
+      if (selected && parseInt(selected.value) === q.answer) {
+        score++;
+      }
+    });
+    resultContainer.textContent = `Skor kamu: ${score} dari ${questions.length}`;
+  }
+
+  function resetQuiz() {
+    loadQuiz();
+  }
+
+  // ===== KALKULATOR =====
+  const hitungBtn = document.getElementById("hitungBtn");
+  const hasilKalkulator = document.getElementById("hasilKalkulator");
+
+  hitungBtn.addEventListener("click", function(){
+    const perHari = parseFloat(document.getElementById("sampahPerHari").value);
+    const hari = parseInt(document.getElementById("jumlahHari").value);
+
+    if(isNaN(perHari) || isNaN(hari)){
+      hasilKalkulator.textContent = "Mohon isi kedua kolom.";
+      return;
+    }
+
+    const total = perHari * hari;
+    hasilKalkulator.textContent = `Total sampah dalam ${hari} hari ≈ ${total.toFixed(1)} kg.`;
+  });
+</script>
+</body>
+</html>
+<section 
